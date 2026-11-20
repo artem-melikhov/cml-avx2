@@ -1,0 +1,31 @@
+cmake_minimum_required(VERSION 3.20)
+project(cml VERSION 0.1.0 LANGUAGES C)
+
+include(CTest)
+option(CML_BUILD_EXAMPLES "Build the CML examples" OFF)
+option(CML_BUILD_BENCHMARKS "Build the CML benchmarks" OFF)
+option(CML_ENABLE_AVX2 "Build x86-64 AVX2 kernels on supported targets" ON)
+
+if(CMAKE_C_COMPILER_ID MATCHES "^(AppleClang|Clang|GNU)$")
+    add_compile_options("$<$<COMPILE_LANGUAGE:C>:-Wall;-Wextra;-Wpedantic>")
+endif()
+
+add_library(cml STATIC
+    src/cml.c
+)
+add_library(cml::cml ALIAS cml)
+target_include_directories(cml PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_compile_definitions(cml PRIVATE "CML_VERSION=\"${PROJECT_VERSION}\"")
+target_compile_features(cml PUBLIC c_std_11)
+set_target_properties(cml PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED YES C_EXTENSIONS NO)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_link_libraries(cml PRIVATE m)
+endif()
+
+if(BUILD_TESTING)
+    add_executable(cml_link_test tests/link_test.c)
+    target_link_libraries(cml_link_test PRIVATE cml)
+    target_include_directories(cml_link_test PRIVATE src)
+    set_target_properties(cml_link_test PROPERTIES C_EXTENSIONS NO)
+    add_test(NAME cml.link COMMAND cml_link_test "${PROJECT_VERSION}")
+endif()
