@@ -13,6 +13,9 @@ endif()
 add_library(cml STATIC
     src/cml.c
     src/data.c
+    src/kernels/dispatch.c
+    src/kernels/scalar.c
+    src/linalg.c
 )
 add_library(cml::cml ALIAS cml)
 target_include_directories(cml PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
@@ -29,6 +32,11 @@ if(BUILD_TESTING)
     target_include_directories(cml_data_test PRIVATE src)
     set_target_properties(cml_data_test PROPERTIES C_EXTENSIONS NO)
     add_test(NAME cml.data COMMAND cml_data_test)
+    add_executable(cml_linalg_test tests/linalg_test.c)
+    target_link_libraries(cml_linalg_test PRIVATE cml)
+    target_include_directories(cml_linalg_test PRIVATE src)
+    set_target_properties(cml_linalg_test PROPERTIES C_EXTENSIONS NO)
+    add_test(NAME cml.linalg COMMAND cml_linalg_test)
     add_executable(cml_link_test tests/link_test.c)
     target_link_libraries(cml_link_test PRIVATE cml)
     target_include_directories(cml_link_test PRIVATE src)
