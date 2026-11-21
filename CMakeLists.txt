@@ -12,6 +12,7 @@ endif()
 
 add_library(cml STATIC
     src/cml.c
+    src/data.c
 )
 add_library(cml::cml ALIAS cml)
 target_include_directories(cml PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
@@ -23,6 +24,11 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
 endif()
 
 if(BUILD_TESTING)
+    add_executable(cml_data_test tests/data_test.c)
+    target_link_libraries(cml_data_test PRIVATE cml)
+    target_include_directories(cml_data_test PRIVATE src)
+    set_target_properties(cml_data_test PROPERTIES C_EXTENSIONS NO)
+    add_test(NAME cml.data COMMAND cml_data_test)
     add_executable(cml_link_test tests/link_test.c)
     target_link_libraries(cml_link_test PRIVATE cml)
     target_include_directories(cml_link_test PRIVATE src)
