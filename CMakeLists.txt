@@ -17,6 +17,7 @@ add_library(cml STATIC
     src/kernels/scalar.c
     src/linalg.c
     src/linear_regression.c
+    src/logistic_regression.c
     src/regression.c
 )
 add_library(cml::cml ALIAS cml)
@@ -49,4 +50,9 @@ if(BUILD_TESTING)
     target_include_directories(cml_link_test PRIVATE src)
     set_target_properties(cml_link_test PROPERTIES C_EXTENSIONS NO)
     add_test(NAME cml.link COMMAND cml_link_test "${PROJECT_VERSION}")
+    add_executable(cml_logistic_regression_test tests/logistic_regression_test.c)
+    target_link_libraries(cml_logistic_regression_test PRIVATE cml)
+    target_include_directories(cml_logistic_regression_test PRIVATE src)
+    set_target_properties(cml_logistic_regression_test PROPERTIES C_EXTENSIONS NO)
+    add_test(NAME cml.logistic_regression COMMAND cml_logistic_regression_test)
 endif()
