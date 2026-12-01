@@ -2,6 +2,7 @@
 #define CML_CML_H
 
 #include <cml/data.h>
+#include <cml/kmeans.h>
 #include <cml/linear_regression.h>
 #include <cml/logistic_regression.h>
 

@@ -15,6 +15,7 @@ add_library(cml STATIC
     src/data.c
     src/kernels/dispatch.c
     src/kernels/scalar.c
+    src/kmeans.c
     src/linalg.c
     src/linear_regression.c
     src/logistic_regression.c
@@ -35,6 +36,11 @@ if(BUILD_TESTING)
     target_include_directories(cml_data_test PRIVATE src)
     set_target_properties(cml_data_test PROPERTIES C_EXTENSIONS NO)
     add_test(NAME cml.data COMMAND cml_data_test)
+    add_executable(cml_kmeans_test tests/kmeans_test.c)
+    target_link_libraries(cml_kmeans_test PRIVATE cml)
+    target_include_directories(cml_kmeans_test PRIVATE src)
+    set_target_properties(cml_kmeans_test PROPERTIES C_EXTENSIONS NO)
+    add_test(NAME cml.kmeans COMMAND cml_kmeans_test)
     add_executable(cml_linalg_test tests/linalg_test.c)
     target_link_libraries(cml_linalg_test PRIVATE cml)
     target_include_directories(cml_linalg_test PRIVATE src)
