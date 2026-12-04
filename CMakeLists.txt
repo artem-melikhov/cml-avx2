@@ -30,6 +30,21 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     target_link_libraries(cml PRIVATE m)
 endif()
 
+string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" cml_target_processor)
+set(cml_have_avx2 FALSE)
+if(CML_ENABLE_AVX2 AND CMAKE_SYSTEM_NAME STREQUAL "Linux"
+        AND cml_target_processor MATCHES "^(x86_64|amd64)$"
+        AND CMAKE_C_COMPILER_ID MATCHES "^(Clang|GNU)$")
+    include(CheckLanguage)
+    check_language(ASM)
+    if(CMAKE_ASM_COMPILER)
+        enable_language(ASM)
+        target_sources(cml PRIVATE src/kernels/x86_64/reductions.S)
+        target_compile_definitions(cml PRIVATE CML_HAVE_AVX2=1)
+        set(cml_have_avx2 TRUE)
+    endif()
+endif()
+
 if(BUILD_TESTING)
     add_executable(cml_data_test tests/data_test.c)
     target_link_libraries(cml_data_test PRIVATE cml)
@@ -61,6 +76,16 @@ if(BUILD_TESTING)
     target_include_directories(cml_logistic_regression_test PRIVATE src)
     set_target_properties(cml_logistic_regression_test PROPERTIES C_EXTENSIONS NO)
     add_test(NAME cml.logistic_regression COMMAND cml_logistic_regression_test)
+    add_executable(cml_dispatch_test tests/dispatch_test.c)
+    target_include_directories(cml_dispatch_test PRIVATE src)
+    target_link_libraries(cml_dispatch_test PRIVATE cml)
+    set_target_properties(cml_dispatch_test PROPERTIES C_EXTENSIONS NO)
+    foreach(backend IN ITEMS scalar auto avx2)
+        add_test(NAME cml.dispatch.${backend} COMMAND cml_dispatch_test ${backend})
+        set_tests_properties(cml.dispatch.${backend} PROPERTIES
+            ENVIRONMENT "CML_BACKEND=${backend}" SKIP_RETURN_CODE 77 LABELS "kernels")
+    endforeach()
+
 endif()
 
 if(CML_BUILD_BENCHMARKS)
