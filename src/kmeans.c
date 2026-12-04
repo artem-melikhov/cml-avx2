@@ -7,6 +7,7 @@
 
 #include "data_internal.h"
 #include "linalg.h"
+#include "profile_phases.h"
 
 struct cml_kmeans {
     cml_matrix *centers;
@@ -58,6 +59,7 @@ static cml_status assign_clusters(const cml_kernels *kernels,
                                   const cml_matrix *features, const cml_matrix *centers,
                                   size_t *labels, bool *changed, double *inertia)
 {
+    CML_PROFILE_BEGIN();
     bool any_change = false;
     double total = 0.0;
 
@@ -95,6 +97,7 @@ static cml_status assign_clusters(const cml_kernels *kernels,
     if (changed != NULL) {
         *changed = any_change;
     }
+    CML_PROFILE_END(CML_PROFILE_ASSIGN);
     return CML_OK;
 }
 

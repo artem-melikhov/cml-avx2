@@ -62,3 +62,7 @@ if(BUILD_TESTING)
     set_target_properties(cml_logistic_regression_test PROPERTIES C_EXTENSIONS NO)
     add_test(NAME cml.logistic_regression COMMAND cml_logistic_regression_test)
 endif()
+
+if(CML_BUILD_BENCHMARKS)
+    add_subdirectory(benchmarks)
+endif()
