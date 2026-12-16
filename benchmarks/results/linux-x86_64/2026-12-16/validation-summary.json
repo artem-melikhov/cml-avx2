@@ -1,0 +1,11 @@
+{
+  "final_ctest_passed": 195,
+  "final_ctest_skipped": 15,
+  "final_ctest_failed": 0,
+  "normal_paired_checksum_comparisons": 126,
+  "profile_checksum_comparisons": 36,
+  "installed_consumer_examples": 3,
+  "native_phase_records": 72,
+  "line_coverage_percent": 95.45454545454545,
+  "branch_coverage_percent": 86.55913978494624
+}

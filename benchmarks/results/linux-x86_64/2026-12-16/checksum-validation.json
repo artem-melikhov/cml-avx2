@@ -1,0 +1,1208 @@
+[
+  {
+    "scenario": [
+      "large",
+      "kmeans",
+      "fit"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "kmeans",
+      "fit"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "kmeans",
+      "fit"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "kmeans",
+      "fit"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "kmeans",
+      "fit"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "kmeans",
+      "fit"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "kmeans",
+      "predict"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "kmeans",
+      "predict"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "kmeans",
+      "predict"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "kmeans",
+      "predict"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "kmeans",
+      "predict"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "kmeans",
+      "predict"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "linear",
+      "fit"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "linear",
+      "fit"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "linear",
+      "fit"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "linear",
+      "fit"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "linear",
+      "fit"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "linear",
+      "fit"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "linear",
+      "predict"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "linear",
+      "predict"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "linear",
+      "predict"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "linear",
+      "predict"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "linear",
+      "predict"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "linear",
+      "predict"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "logistic",
+      "fit"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "logistic",
+      "fit"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "logistic",
+      "fit"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "logistic",
+      "fit"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "logistic",
+      "fit"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "logistic",
+      "fit"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "logistic",
+      "predict"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "logistic",
+      "predict"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "logistic",
+      "predict"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "logistic",
+      "predict"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "logistic",
+      "predict"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "large",
+      "logistic",
+      "predict"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "kmeans",
+      "fit"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "kmeans",
+      "fit"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "kmeans",
+      "fit"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "kmeans",
+      "fit"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "kmeans",
+      "fit"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "kmeans",
+      "fit"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "kmeans",
+      "predict"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "kmeans",
+      "predict"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "kmeans",
+      "predict"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "kmeans",
+      "predict"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "kmeans",
+      "predict"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "kmeans",
+      "predict"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "linear",
+      "fit"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "linear",
+      "fit"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "linear",
+      "fit"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "linear",
+      "fit"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "linear",
+      "fit"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "linear",
+      "fit"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "linear",
+      "predict"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "linear",
+      "predict"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "linear",
+      "predict"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "linear",
+      "predict"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "linear",
+      "predict"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "linear",
+      "predict"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "logistic",
+      "fit"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "logistic",
+      "fit"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "logistic",
+      "fit"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "logistic",
+      "fit"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "logistic",
+      "fit"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "logistic",
+      "fit"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "logistic",
+      "predict"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "logistic",
+      "predict"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "logistic",
+      "predict"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "logistic",
+      "predict"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "logistic",
+      "predict"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "small",
+      "logistic",
+      "predict"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "129"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "129"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "129"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "129"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "129"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "129"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "16"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "16"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "16"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "16"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "16"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "16"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "4099"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "4099"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "4099"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "4099"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "4099"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "axpy",
+      "4099"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "129"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "129"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "129"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "129"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "129"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "129"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "16"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "16"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "16"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "16"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "16"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "16"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "4099"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "4099"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "4099"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "4099"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "4099"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "dot",
+      "4099"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "129"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "129"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "129"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "129"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "129"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "129"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "16"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "16"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "16"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "16"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "16"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "16"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "4099"
+    ],
+    "round": 1,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "4099"
+    ],
+    "round": 1,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "4099"
+    ],
+    "round": 2,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "4099"
+    ],
+    "round": 2,
+    "variant": "all-avx2",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "4099"
+    ],
+    "round": 3,
+    "variant": "reductions-only",
+    "passed": true
+  },
+  {
+    "scenario": [
+      "squared_distance",
+      "4099"
+    ],
+    "round": 3,
+    "variant": "all-avx2",
+    "passed": true
+  }
+]

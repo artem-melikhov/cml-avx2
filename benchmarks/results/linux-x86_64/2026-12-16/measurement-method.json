@@ -1,0 +1,28 @@
+{
+  "orders": [
+    [
+      "scalar",
+      "reductions-only",
+      "all-avx2"
+    ],
+    [
+      "all-avx2",
+      "reductions-only",
+      "scalar"
+    ],
+    [
+      "reductions-only",
+      "scalar",
+      "all-avx2"
+    ]
+  ],
+  "pinned_cpu": 0,
+  "model_repeats": 9,
+  "kernel_repeats": 15,
+  "small_fit_batch": 128,
+  "large_fit_batch": 1,
+  "small_predict_batch": 4096,
+  "large_predict_batch": 64,
+  "atol": 1e-10,
+  "rtol": 1e-10
+}
