@@ -159,3 +159,16 @@ if(CML_BUILD_BENCHMARKS AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/CMake
     add_subdirectory(benchmarks)
 endif()
 
+set(cml_package_dir "${CMAKE_INSTALL_LIBDIR}/cmake/cml")
+configure_package_config_file(cmake/cmlConfig.cmake.in
+    "${CMAKE_CURRENT_BINARY_DIR}/cmlConfig.cmake"
+    INSTALL_DESTINATION "${cml_package_dir}")
+write_basic_package_version_file("${CMAKE_CURRENT_BINARY_DIR}/cmlConfigVersion.cmake"
+    VERSION "${PROJECT_VERSION}" COMPATIBILITY SameMinorVersion)
+install(TARGETS cml EXPORT cmlTargets ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+install(DIRECTORY include/cml DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
+install(EXPORT cmlTargets FILE cmlTargets.cmake NAMESPACE cml::
+    DESTINATION "${cml_package_dir}")
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/cmlConfig.cmake"
+    "${CMAKE_CURRENT_BINARY_DIR}/cmlConfigVersion.cmake"
+    DESTINATION "${cml_package_dir}")
