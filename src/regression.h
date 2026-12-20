@@ -1,8 +1,7 @@
 #ifndef CML_REGRESSION_H
 #define CML_REGRESSION_H
 
-#include <cml/data.h>
-#include <cml/training.h>
+#include <cml/logistic_regression.h>
 
 typedef struct {
     cml_vector *weights;
@@ -19,6 +18,9 @@ cml_status cml_regression_fit(cml_regression *model, cml_regression_kind kind,
                               const cml_matrix *features, const cml_vector *targets,
                               const cml_gradient_descent_options *options,
                               cml_fit_info *info);
+cml_status cml_regression_fit_lbfgs(cml_regression *model, const cml_matrix *features,
+                                    const cml_vector *targets,
+                                    const cml_lbfgs_options *options, cml_fit_info *info);
 
 /* On success out owns the vector of finite scores. Capacity is in rows. */
 cml_status cml_regression_scores(const cml_regression *model, const cml_matrix *features,

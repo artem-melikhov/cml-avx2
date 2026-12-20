@@ -136,10 +136,49 @@ static int test_update_and_invalid_inputs(void)
     return EXIT_SUCCESS;
 }
 
+static int test_lbfgs(void)
+{
+    const double rows[] = {-1, -1, -1, -1, 1, 1, 1, 1};
+    const double targets[] = {0, 0, 0, 1, 0, 1, 1, 1};
+    cml_matrix *features = NULL;
+    cml_vector *labels = NULL;
+    cml_logistic_regression *model = NULL;
+    CHECK(cml_matrix_create(8, 1, &features) == CML_OK);
+    CHECK(cml_matrix_copy_from(features, rows, 8) == CML_OK);
+    CHECK(cml_vector_create(8, &labels) == CML_OK);
+    CHECK(cml_vector_copy_from(labels, targets, 8) == CML_OK);
+    CHECK(cml_logistic_regression_create(&model) == CML_OK);
+
+    cml_fit_info info;
+    cml_lbfgs_options options = cml_logistic_regression_default_lbfgs_options();
+    options.max_iterations = 1;
+    options.gradient_tolerance = 0;
+    CHECK(cml_logistic_regression_fit_lbfgs(model, features, labels, &options, &info) == CML_OK);
+    CHECK(info.reason == CML_STOP_MAX_ITERATIONS && info.iterations == 1);
+    CHECK(cml_logistic_regression_fit_lbfgs(model, features, labels, NULL, &info) == CML_OK);
+    CHECK(info.reason == CML_STOP_CONVERGED && info.iterations > 1);
+
+    double weight, bias;
+    CHECK(cml_logistic_regression_get_parameters(model, &weight, 1, &bias) == CML_OK);
+    CHECK(fabs(weight - log(3.0)) < 1e-6 && fabs(bias) < 1e-8);
+    CHECK(cml_vector_set(labels, 0, 0.5) == CML_OK);
+    info.iterations = 99;
+    CHECK(cml_logistic_regression_fit_lbfgs(model, features, labels, NULL, &info)
+          == CML_ERROR_INVALID_ARGUMENT);
+    CHECK(info.iterations == 99);
+    CHECK(cml_logistic_regression_get_parameters(model, &weight, 1, &bias) == CML_OK);
+    CHECK(fabs(weight - log(3.0)) < 1e-6 && fabs(bias) < 1e-8);
+    cml_logistic_regression_destroy(&model);
+    cml_vector_destroy(&labels);
+    cml_matrix_destroy(&features);
+    return EXIT_SUCCESS;
+}
+
 int main(void)
 {
     if (test_classification_and_sigmoid() != EXIT_SUCCESS ||
-        test_update_and_invalid_inputs() != EXIT_SUCCESS) {
+        test_update_and_invalid_inputs() != EXIT_SUCCESS ||
+        test_lbfgs() != EXIT_SUCCESS) {
         return EXIT_FAILURE;
     }
     return EXIT_SUCCESS;

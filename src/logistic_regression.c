@@ -54,6 +54,23 @@ cml_status cml_logistic_regression_fit(cml_logistic_regression *model,
                               options, info);
 }
 
+cml_lbfgs_options cml_logistic_regression_default_lbfgs_options(void)
+{
+    return (cml_lbfgs_options){.max_iterations = 100, .gradient_tolerance = 1e-7};
+}
+
+cml_status cml_logistic_regression_fit_lbfgs(cml_logistic_regression *model,
+                                            const cml_matrix *features,
+                                            const cml_vector *labels,
+                                            const cml_lbfgs_options *options,
+                                            cml_fit_info *info)
+{
+    if (model == NULL) {
+        return CML_ERROR_INVALID_ARGUMENT;
+    }
+    return cml_regression_fit_lbfgs(&model->state, features, labels, options, info);
+}
+
 cml_status cml_logistic_regression_predict_proba(const cml_logistic_regression *model,
                                                 const cml_matrix *features,
                                                 double *out, size_t capacity)

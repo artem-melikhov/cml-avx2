@@ -26,6 +26,25 @@ cml_status cml_logistic_regression_fit(cml_logistic_regression *model,
                                       const cml_gradient_descent_options *options,
                                       cml_fit_info *info);
 
+typedef struct {
+    size_t max_iterations;
+    double gradient_tolerance;
+} cml_lbfgs_options;
+
+cml_lbfgs_options cml_logistic_regression_default_lbfgs_options(void);
+
+/*
+ * Fit the same unregularized loss with L-BFGS and a backtracking line search.
+ * Starts at zero. NULL options select the defaults. The iteration limit must
+ * be positive and the gradient tolerance finite and nonnegative.
+ * A failed fit preserves the previous model and leaves info unchanged.
+ */
+cml_status cml_logistic_regression_fit_lbfgs(cml_logistic_regression *model,
+                                            const cml_matrix *features,
+                                            const cml_vector *labels,
+                                            const cml_lbfgs_options *options,
+                                            cml_fit_info *info);
+
 /*
  * Writes one class-1 probability per row. Capacity is measured in doubles.
  * The output buffer is unchanged on failure.
