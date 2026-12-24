@@ -16,7 +16,6 @@ int main(void)
     const double training[] = {-2, -1, 1, 2};
     const double targets[] = {0, 0, 1, 1};
     const double inputs[] = {-1.5, 0, 1.5};
-    const cml_gradient_descent_options options = {0.5, 2000, 1e-6};
     cml_matrix *features = NULL, *new_features = NULL;
     cml_vector *labels = NULL;
     cml_logistic_regression *model = NULL;
@@ -30,7 +29,12 @@ int main(void)
     TRY(cml_vector_create(4, &labels));
     TRY(cml_vector_copy_from(labels, targets, 4));
     TRY(cml_logistic_regression_create(&model));
+#ifdef CML_USE_LBFGS
+    TRY(cml_logistic_regression_fit_lbfgs(model, features, labels, NULL, &info));
+#else
+    const cml_gradient_descent_options options = {0.5, 2000, 1e-6};
     TRY(cml_logistic_regression_fit(model, features, labels, &options, &info));
+#endif
     TRY(cml_matrix_create(3, 1, &new_features));
     TRY(cml_matrix_copy_from(new_features, inputs, 3));
     TRY(cml_logistic_regression_predict_proba(model, new_features, probabilities, 3));

@@ -8,3 +8,7 @@ foreach(model IN ITEMS linear_regression logistic_regression kmeans)
         set_tests_properties(cml.example.${model} PROPERTIES LABELS "examples")
     endif()
 endforeach()
+
+if(CML_USE_LBFGS)
+    target_compile_definitions(cml_example_logistic_regression PRIVATE CML_USE_LBFGS)
+endif()

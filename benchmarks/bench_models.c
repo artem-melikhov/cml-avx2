@@ -106,8 +106,13 @@ static cml_status make_features(const dataset_shape *shape, model_kind kind,
 
 static cml_status create_model(benchmark_model *model, const dataset_shape *shape)
 {
+#ifdef CML_USE_LBFGS
+    const double logistic_rate = 0.0;
+#else
+    const double logistic_rate = 0.35;
+#endif
     model->regression_options = (cml_gradient_descent_options){
-        .learning_rate = model->kind == LINEAR ? 0.2 : 0.35,
+        .learning_rate = model->kind == LINEAR ? 0.2 : logistic_rate,
         .max_iterations = 24,
         .gradient_tolerance = 0.0
     };
@@ -136,8 +141,16 @@ static cml_status fit_model(benchmark_model *model, const cml_matrix *features,
         return cml_linear_regression_fit(model->linear, features, targets,
                                          &model->regression_options, &model->info);
     case LOGISTIC:
+#ifdef CML_USE_LBFGS
+        return cml_logistic_regression_fit_lbfgs(
+            model->logistic, features, targets,
+            &(cml_lbfgs_options){.max_iterations = model->regression_options.max_iterations,
+                                .gradient_tolerance = model->regression_options.gradient_tolerance},
+            &model->info);
+#else
         return cml_logistic_regression_fit(model->logistic, features, targets,
                                            &model->regression_options, &model->info);
+#endif
     case KMEANS:
         return cml_kmeans_fit(model->kmeans, features, &model->cluster_options, &model->info);
     }
