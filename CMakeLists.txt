@@ -7,7 +7,7 @@ include(CMakePackageConfigHelpers)
 
 option(CML_BUILD_EXAMPLES "Build the CML examples" OFF)
 option(CML_BUILD_BENCHMARKS "Build the CML benchmarks" OFF)
-option(CML_USE_LBFGS "Use L-BFGS for logistic regression in examples and benchmarks" OFF)
+option(CML_USE_LBFGS "Use L-BFGS for logistic regression in examples and benchmarks" ON)
 option(CML_ENABLE_AVX2 "Build x86-64 AVX2 kernels on supported targets" ON)
 
 if(CMAKE_C_COMPILER_ID MATCHES "^(AppleClang|Clang|GNU)$")
